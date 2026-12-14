@@ -14,7 +14,7 @@
 ChatGPT 앱의 Codex 대화창에 아래 문장을 그대로 붙여 넣습니다.
 
 ```
-$skill-installer https://github.com/tomlee3120/detail-page-formula 저장소의 detail-page-formula 스킬을 설치해 줘
+$skill-installer tomlee3120/detail-page-formula 설치해 줘
 ```
 
 설치가 끝나면 앱을 한 번 껐다 켭니다.
