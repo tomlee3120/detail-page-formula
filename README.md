@@ -29,7 +29,11 @@ $skill-installer tomlee3120/detail-page-formula 설치해 줘
 
 ## 업데이트
 
-새 버전이 나오면 설치할 때 쓴 문장을 한 번 더 붙여 넣습니다.
+새 버전이 나오면 Codex 대화창에 아래 문장을 붙여 넣습니다. 끝나면 새 대화에서 사용합니다.
+
+```
+$skill-installer detail-page-formula 지우고 tomlee3120/detail-page-formula 최신 버전으로 다시 설치해 줘
+```
 
 ## 이용 안내
 
