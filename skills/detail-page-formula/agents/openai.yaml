@@ -1,4 +1,4 @@
 interface:
   display_name: "팔리는 AI 상세페이지 공식"
-  short_description: "제품 사진과 설득 공식 1개로 상세페이지 이미지 2장 만들기"
+  short_description: "제품 사진과 설득 공식 1개로 4:5 세로 상세페이지 이미지 2장 만들기"
   default_prompt: "이 제품 사진으로 상세페이지 이미지를 만들어 줘"
