@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!--
+  상세페이지 한 장 틀 (980 x 1220, 4:5)
+  1. 이 파일과 fonts 폴더를 작업 폴더에 복사하고 이름을 page.html로 바꾼다. (render.sh가 fonts를 함께 복사해 준다)
+  2. photo.png 자리에 imagegen으로 만든 글자 없는 사진을 둔다.
+  3. 아래 "글자" 영역의 문구를 바꾸고, 공식의 구조에 맞는 부품 하나만 남기고 나머지 부품은 지운다.
+  4. 부품 위치는 style의 left, top, width, height(px)로 사진 속 제품 위치에 맞춘다.
+  색은 아래 :root 값만 쓴다. 파랑(--blue)은 한 곳에만 쓴다.
+-->
+<style>
+@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+:root{
+  --ink:#191F28; --ink2:#4E5968; --ink3:#6B7684; --ink4:#8B95A1;
+  --bg:#F2F4F6; --line:#E5E8EB; --white:#FFFFFF; --blue:#3182F6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:980px;height:1220px}
+body{position:relative;overflow:hidden;background:var(--bg);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* 사진: 화면 전체 */
+.photo{position:absolute;inset:0;width:980px;height:1220px;object-fit:cover}
+/* 사진 위 글자가 잘 읽히도록 위쪽을 살짝 밝힘. 사진 위쪽이 이미 밝으면 지운다 */
+.scrim{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(to bottom,rgba(255,255,255,.72),rgba(255,255,255,0))}
+/* 사진을 카드 안에 넣을 때 (비교 카드, 질문 목록 등) */
+.photo-card{position:absolute;border-radius:28px;overflow:hidden;object-fit:cover}
+
+/* 글자 */
+.top{position:absolute;left:80px;right:80px;top:96px}
+.label{font-size:32px;font-weight:600;line-height:1.4;color:var(--ink2)}
+.title{margin-top:10px;font-size:88px;font-weight:800;line-height:1.18;letter-spacing:-0.03em;color:var(--ink)}
+.title b{font-weight:800;color:var(--blue)}
+.sub{margin-top:22px;font-size:34px;font-weight:500;line-height:1.45;color:var(--ink2)}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;font-size:30px;font-weight:500;line-height:1.5;color:var(--ink3)}
+
+/* 부품 1: 가로 측정선. left, top, width 지정 */
+.mh{position:absolute;height:0;border-top:3px solid var(--ink)}
+.mh{color:var(--ink)}
+.mh::before,.mh::after{content:"";position:absolute;top:-17px;width:3px;height:32px;background:currentColor}
+.mh::before{left:0} .mh::after{right:0}
+.mh .v{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:10px 26px;border-radius:999px;background:var(--white);font-size:40px;font-weight:800;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.mh.blue{border-top-color:var(--blue);color:var(--blue)}
+.mh.blue .v{background:var(--blue);color:var(--white)}
+
+/* 부품 2: 세로 측정선. left, top, height 지정 */
+.mv{position:absolute;width:0;border-left:3px solid var(--ink);color:var(--ink)}
+.mv::before,.mv::after{content:"";position:absolute;left:-17px;width:32px;height:3px;background:currentColor}
+.mv::before{top:0} .mv::after{bottom:0}
+.mv .v{position:absolute;top:50%;left:28px;transform:translateY(-50%);padding:10px 26px;border-radius:999px;background:var(--white);font-size:40px;font-weight:800;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.mv.blue{border-left-color:var(--blue);color:var(--blue)}
+.mv.blue .v{background:var(--blue);color:var(--white)}
+
+/* 부품 3: 흰 정보 카드 (큰 숫자). left, top 지정 */
+.card{position:absolute;padding:30px 36px;border-radius:28px;background:var(--white);box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.card .k{font-size:32px;font-weight:600;color:var(--ink2);line-height:1.4}
+.card .n{margin-top:6px;font-size:72px;font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.card .n.blue{color:var(--blue)}
+
+/* 부품 4: 알약 이름표 */
+.pill{display:inline-block;padding:10px 24px;border-radius:999px;background:var(--white);font-size:32px;font-weight:700;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pill.blue{background:var(--blue);color:var(--white)}
+
+/* 부품 5: 말풍선. left, top, max-width 지정 */
+.bubble{position:absolute;max-width:640px;padding:28px 36px;border-radius:32px;background:var(--white);font-size:38px;font-weight:700;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.bubble::after{content:"";position:absolute;left:64px;bottom:-22px;border:14px solid transparent;border-top:22px solid var(--white);border-bottom:0}
+
+/* 부품 6: 단계 흐름 (가로 3단계). left, right, top 지정 */
+.steps{position:absolute;display:flex;justify-content:space-between}
+.steps::before{content:"";position:absolute;left:40px;right:40px;top:19px;height:3px;background:var(--line)}
+.step{position:relative;flex:1;text-align:center}
+.step .dot{width:40px;height:40px;margin:0 auto;border-radius:50%;background:var(--ink);border:6px solid var(--white)}
+.step .dot.blue{background:var(--blue)}
+.step .t{margin-top:16px;font-size:32px;font-weight:700}
+.step .s{margin-top:4px;font-size:30px;font-weight:600;color:var(--ink3)}
+.step img{display:block;width:240px;height:240px;margin:16px auto 0;border-radius:24px;object-fit:cover}
+
+/* 부품 7: 비교 카드 두 장. left, right, top 지정 */
+.compare{position:absolute;display:flex;gap:24px}
+.compare .c{flex:1;border-radius:28px;background:var(--white);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.compare .c img{display:block;width:100%;height:380px;object-fit:cover}
+.compare .c .h{padding:22px 28px 6px;font-size:32px;font-weight:700;color:var(--ink3)}
+.compare .c .v{padding:0 28px 28px;font-size:44px;font-weight:800}
+.compare .c.me .h{color:var(--blue)}
+
+/* 부품 8: 질문 목록 (FAQ). left, right, top 지정 */
+.faq{position:absolute;border-radius:28px;background:var(--white);box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden}
+.faq .q{padding:30px 36px;font-size:34px;font-weight:700;border-top:2px solid var(--line)}
+.faq .q:first-child{border-top:0}
+.faq .q.open{color:var(--blue)}
+.faq .a{padding:0 36px 32px;font-size:32px;font-weight:500;line-height:1.5;color:var(--ink2)}
+</style>
+</head>
+<body>
+  <img class="photo" src="photo.png" alt="">
+  <div class="scrim"></div>
+
+  <!-- 글자 -->
+  <div class="top">
+    <div class="label">제품 종류</div>
+    <div class="title">제목 첫 줄<br>제목 둘째 줄</div>
+    <div class="sub">보조 문장 한 줄</div>
+  </div>
+
+  <!-- 부품: 구조에 맞는 것만 남기고 지운다 -->
+  <div class="mh" style="left:120px;top:640px;width:740px"><span class="v">벽 240cm</span></div>
+  <div class="mh blue" style="left:500px;top:720px;width:300px"><span class="v">제품 80cm</span></div>
+  <!-- <div class="mv blue" style="left:200px;top:600px;height:500px"><span class="v">28cm</span></div> -->
+  <!-- <div class="card" style="left:560px;top:760px"><div class="k">설명</div><div class="n blue">28cm</div></div> -->
+  <!-- <div class="bubble" style="left:80px;top:560px">고객 고민 한 문장</div> -->
+  <!-- <div class="steps" style="left:80px;right:80px;top:640px"><div class="step"><div class="dot"></div><div class="t">떼기</div><div class="s">1분</div></div><div class="step"><div class="dot"></div><div class="t">붙이기</div><div class="s">5분</div></div><div class="step"><div class="dot blue"></div><div class="t">완성</div><div class="s">총 10분</div></div></div> -->
+  <!-- <div class="compare" style="left:80px;right:80px;top:560px"><div class="c"><img src="other.png"><div class="h">일반 제품</div><div class="v">값</div></div><div class="c me"><img src="photo.png"><div class="h">이 제품</div><div class="v">값</div></div></div> -->
+  <!-- <div class="faq" style="left:80px;right:80px;top:560px"><div class="q">질문 1</div><div class="q open">질문 2</div><div class="a">답</div><div class="q">질문 3</div></div> -->
+
+  <!-- <div class="foot">작은 안내 한 줄</div> -->
+</body>
+</html>
