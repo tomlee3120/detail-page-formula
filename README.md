@@ -8,7 +8,6 @@
 - ChatGPT 유료 플랜 (이미지 생성에 필요합니다)
 - ChatGPT 데스크톱 앱 또는 Codex
 - 제품 사진 1장
-- 크롬 또는 엣지 브라우저 (사진 위에 글자를 또렷하게 얹을 때 씁니다. 없으면 글자까지 이미지 생성으로 만듭니다)
 
 ## 설치
 
@@ -26,7 +25,7 @@ $skill-installer tomlee3120/detail-page-formula 설치해 줘
 2. 공식 100개와 추천 공식 3개가 나옵니다.
 3. 번호를 하나 고릅니다. (예: 7)
 4. 스킬이 물어보는 정보가 있으면 답합니다.
-5. 사진은 이미지 생성으로, 제목과 측정선, 카드는 HTML로 얹어 4:5 세로 이미지 1장이 만들어집니다.
+5. 전자책 공식 적용 이미지와 같은 디자인 기준으로 4:5 세로 이미지 1장이 만들어집니다.
 
 ## 업데이트
 
@@ -39,5 +38,3 @@ $skill-installer detail-page-formula 지우고 tomlee3120/detail-page-formula �
 ## 이용 안내
 
 이 스킬은 "팔리는 AI 상세페이지 공식" 구매자를 위한 자료입니다. 자세한 조건은 LICENSE 파일을 확인해 주세요.
-
-글꼴은 Pretendard(SIL Open Font License 1.1)를 함께 담았습니다. 라이선스는 `skills/detail-page-formula/assets/fonts/LICENSE.txt`에 있습니다.
